@@ -1,3 +1,18 @@
+# uefi-amethyst (TheTechGuy69 fork)
+
+Mu-Silicium UEFI for the Xiaomi Redmi Note 14 Pro+ 5G (`amethyst`, SM7635), used to RAM-boot
+[UniXNU iPadOS 17](https://github.com/TheTechGuy69/UniXNU-amethyst) with `fastboot boot`.
+Fork of [IOS4Amethyst/uefi-amethyst](https://github.com/IOS4Amethyst/uefi-amethyst) (Project Silicium).
+
+### Planned
+- DarwinBoot menu modes (Normal / Diagnostic / GPU-safe), chosen with the volume keys
+- Recovery entry that boots a known-good image
+- Dual boot without a PC (later)
+
+Maintainer: [TheTechGuy69](https://github.com/TheTechGuy69). License unchanged: BSD-2-Clause, GPL-2.0-or-later for the GPL folders.
+
+---
+
 # Project Silicium UEFI for ARM64-Based Devices
 
 <!-- ![Banner](https://github.com/Project-Silicium/Mu-Silicium/blob/main/Resources/Pictures/Banner.png) -->
@@ -38,6 +53,8 @@ than the firmware handoff.
 [Open Surface RT](https://openrt.gitbook.io/open-surfacert/) for their Help on Tegra Related Stuff.
 
 [sonic011gamer](https://github.com/sonic011gamer/) and [halal-beef](https://github.com/halal-beef/) for their Amazing Work on Exynos Related Stuff.
+
+[IOS4Amethyst](https://github.com/IOS4Amethyst) for the amethyst UniXNU port of this firmware.
 
 ## License
 
