@@ -193,7 +193,8 @@ def compile_boot_shim (boot_shim_config: dict, fd_config: dict) -> bool:
         "make",
         f"REQUIRES_KERNEL_HEADER={int (requires_kernel_header)}",
         f"FD_BASE={fd_base}",
-        f"FD_SIZE={fd_size}"
+        f"FD_SIZE={fd_size}",
+        f"EMBEDDED_PAYLOAD_SIZE={os.environ.get('BADAPPLE_PAYLOAD_SIZE', '0')}"
     ]
 
     # Compile Boot Shim
@@ -227,6 +228,7 @@ def compile_uefi (ctx: BuildContext, fd_config: dict, script_path: Path) -> bool
         f"ENABLE_SECUREBOOT={int (ctx.enable_secureboot)}",
         f"FD_BASE={fd_base}",
         f"FD_SIZE={fd_size}",
+        f"EMBEDDED_PAYLOAD_SIZE={os.environ.get('BADAPPLE_PAYLOAD_SIZE', '0')}",
         f"FD_BLOCKS={fd_blocks}",
         f"DEVICE_MODEL={ctx.device_model}"
     ]
@@ -254,7 +256,9 @@ def create_android_boot_img (ctx: BuildContext, image_kernel_config: dict, image
 
         try:
             # Read File Content
-            combined_data = boot_shim_payload.read_bytes () + uefi_fd.read_bytes ()
+            payload_path = os.environ.get('BADAPPLE_PAYLOAD_PATH')
+            extra = Path(payload_path).read_bytes() if payload_path else b''
+            combined_data = boot_shim_payload.read_bytes () + uefi_fd.read_bytes () + extra
 
             # Write Combined File Content
             boot_shim_fd.write_bytes (combined_data)

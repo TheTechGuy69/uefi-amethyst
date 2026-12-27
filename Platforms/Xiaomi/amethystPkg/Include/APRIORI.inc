@@ -40,8 +40,6 @@ APRIORI DXE {
 
   # Disabled for bring-up: PmicDxe hits a blocked SPMI channel (0x0C74D008) under Gunyah.
   # INF Binaries/amethyst/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
-  INF Binaries/amethyst/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
-  INF Binaries/amethyst/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
   # RamDiskDxe is deliberately not Apriori-scheduled.  Its DEPEX requires
   # gEfiHiiDatabaseProtocolGuid + gEfiHiiConfigRoutingProtocolGuid, but
   # HiiDatabaseDxe is 15 entries further down this list.  Apriori scheduling sets
@@ -50,15 +48,11 @@ APRIORI DXE {
   # still placed in the FV by DXE.inc and is dispatched once its DEPEX is
   # satisfied, which is what the stock firmware does: its Apriori array has no
   # RamDiskDxe entry either.
-  # INF MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
 
-  INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
-  INF Binaries/amethyst/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
   # Disabled for bring-up: the UFS LUs are stopped after ABL exits (sense 02/04/02) and UFSDxe asserts.
   # INF Binaries/amethyst/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
 
-  INF FatPkg/EnhancedFatDxe/Fat.inf
 
   INF Binaries/amethyst/QcomPkg/Drivers/TzDxe/TzDxeLA.inf
 
@@ -99,9 +93,6 @@ APRIORI DXE {
   # Disabled for bring-up: without PmicDxe, UsbConfigDxe falls back to an unknown platform and faults on 0x221C8300.
   # INF Binaries/amethyst/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
 
-  INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
-  INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
-  INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
 
   # Disabled for bring-up: without PmicDxe, UsbConfigDxe falls back to an unknown platform and faults on 0x221C8300.
   # INF Binaries/amethyst/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf

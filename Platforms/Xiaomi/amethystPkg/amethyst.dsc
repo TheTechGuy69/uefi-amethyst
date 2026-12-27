@@ -87,18 +87,10 @@
   #
   # UniXNU boot manager and XNU loader
   #
-  UniXNUPkg/Application/UniXNU/UniXNU.inf
-  UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf {
-    <LibraryClasses>
-      HobLib|MdePkg/Library/DxeHobLib/DxeHobLib.inf
-  }
-  DarwinBootPkg/Driver/DarwinBoot.inf
 
   #
   # RAM Disk driver for fastboot ramdisk volume discovery
   #
-  MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
 
   #
   # Keys over SPMI (power = Enter, volume up/down = Up/Down) without the vendor PMIC stack; see its README.md.
@@ -107,5 +99,10 @@
 
 [LibraryClasses]
   FileExplorerLib|MdeModulePkg/Library/FileExplorerLib/FileExplorerLib.inf
-  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+
+[PcdsFixedAtBuild.common]
+  gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerMenuFile|{ 0x12, 0x3D, 0x4B, 0x8A, 0x5E, 0x4F, 0x2A, 0x4C, 0x9E, 0x1B, 0x7F, 0x0D, 0x3C, 0x6A, 0x5E, 0x21 }
+
+[Components]
+  amethystPkg/Applications/BadApple/BadApple.inf

@@ -9,3 +9,16 @@ BootShim.elf
 
 Mu-*.*
 *:Zone.Identifier
+
+# Bad Apple local artifacts & venv
+.venv/
+build_data/
+*.webm
+*.wav
+*.bin
+*.raw
+*.img
+*.fd
+*.efi
+*.rom
+Mu-amethyst*.img

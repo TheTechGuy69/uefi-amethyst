@@ -1,5 +1,7 @@
 # uefi-amethyst (TheTechGuy69 fork)
 
+> **Bad Apple!! UEFI Player**: See [BADAPPLE.md](BADAPPLE.md) for the standalone RAM-booted Bad Apple player.
+
 Mu-Silicium UEFI for the Xiaomi Redmi Note 14 Pro+ 5G (`amethyst`, SM7635), used to RAM-boot
 [UniXNU iPadOS 17](https://github.com/TheTechGuy69/UniXNU-amethyst) with `fastboot boot`.
 Fork of [IOS4Amethyst/uefi-amethyst](https://github.com/IOS4Amethyst/uefi-amethyst) (Project Silicium).

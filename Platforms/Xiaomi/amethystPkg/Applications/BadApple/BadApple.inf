@@ -1,0 +1,21 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = BadApple
+  FILE_GUID                      = 8A4B3D12-4F5E-4C2A-9E1B-7F0D3C6A5E21
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = EfiMain
+
+[Sources]
+  badapple_uefi.c
+  badapple_codec.c
+  badapple_codec.h
+  font5x7.h
+  uefi_min.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[BuildOptions]
+  CLANGPDB:*_*_AARCH64_CC_FLAGS = -DBADAPPLE_EDK2 -fno-stack-protector -mno-red-zone -O2 -Wno-incompatible-pointer-types
+  CLANGPDB:*_*_AARCH64_DLINK_FLAGS = /ENTRY:EfiMain

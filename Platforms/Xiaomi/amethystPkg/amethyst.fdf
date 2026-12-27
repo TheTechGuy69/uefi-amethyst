@@ -98,10 +98,6 @@ READ_LOCK_STATUS   = TRUE
   #INF RuleOverride = ACPITABLE asteroids/AcpiTables.inf
 
   # UniXNU
-  INF UniXNUPkg/Application/UniXNU/UniXNU.inf
-  INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
-  INF DarwinBootPkg/Driver/DarwinBoot.inf
 
   # Keys over SPMI
   INF amethystPkg/Drivers/ShengKeyInputDxe/ShengKeyInputDxe.inf
@@ -116,6 +112,7 @@ READ_LOCK_STATUS   = TRUE
   #  SECTION UI = "DeviceTreeBlob"
   #}
 
+  INF amethystPkg/Applications/BadApple/BadApple.inf
   !include QcomPkg/Extra.fdf.inc
 
 [FV.FVMAIN_COMPACT]

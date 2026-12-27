@@ -35,12 +35,7 @@
 
   INF MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
 
-  INF Binaries/amethyst/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
-  INF Binaries/amethyst/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
-  INF MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
 
-  INF FatPkg/EnhancedFatDxe/Fat.inf
-  INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
   # Disabled for bring-up: the UFS LUs are stopped after ABL exits (sense 02/04/02) and UFSDxe asserts.
   # INF Binaries/amethyst/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
@@ -70,7 +65,6 @@
   INF Binaries/amethyst/QcomPkg/Drivers/GpiDxe/GpiDxe.inf
   INF Binaries/amethyst/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
   INF Binaries/amethyst/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
-  INF Binaries/amethyst/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
   # Disabled for bring-up: loads TrustZone apps or firmware from partitions, unavailable while UFSDxe is off.
   # INF Binaries/amethyst/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 
@@ -105,9 +99,6 @@
   # Disabled for bring-up: without PmicDxe, UsbConfigDxe falls back to an unknown platform and faults on 0x221C8300.
   # INF Binaries/amethyst/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
 
-  INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
-  INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
-  INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
 
   # Disabled for bring-up: without PmicDxe, UsbConfigDxe falls back to an unknown platform and faults on 0x221C8300.
   # INF Binaries/amethyst/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
