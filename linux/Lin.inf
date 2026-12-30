@@ -1,0 +1,13 @@
+## @file
+#  Starts a Linux kernel from the memory behind the boot image. Lin.efi is built by build-efi.sh (BSD-2-Clause-Patent).
+#  FILE_GUID is the one the amethyst boot manager starts (PcdBootManagerMenuFile).
+##
+[Defines]
+  INF_VERSION    = 0x0001001B
+  BASE_NAME      = Lin
+  FILE_GUID      = 8A4B3D12-4F5E-4C2A-9E1B-7F0D3C6A5E21
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 1.0
+
+[Binaries.AARCH64]
+  PE32|Lin.efi|*

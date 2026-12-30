@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// lin1: the least that mainline Linux needs on the Redmi Note 14 Pro+ 5G. CPUs, interrupts, timer. No storage, power, clocks or radio.
+// Addresses from Linux' arch/arm64/boot/dts/qcom/milos.dtsi.
+/dts-v1/;
+#define CPU(n, t, cap) cpu##n: cpu@n##00 { device_type = "cpu"; compatible = t; reg = <0x0 0x##n##00>; enable-method = "psci"; capacity-dmips-mhz = <cap>; }
+/ {
+	interrupt-parent = <&intc>; #address-cells = <2>; #size-cells = <2>;
+	model = "Xiaomi Redmi Note 14 Pro+ 5G (amethyst)";
+	compatible = "xiaomi,amethyst", "qcom,milos";
+	chosen { };
+	memory@80000000 { device_type = "memory"; reg = <0 0 0 0>; };	/* the real map comes from UEFI */
+	cpus {
+		#address-cells = <2>; #size-cells = <0>;
+		CPU(0, "arm,cortex-a520", 1024); CPU(1, "arm,cortex-a520", 1024); CPU(2, "arm,cortex-a520", 1024); CPU(3, "arm,cortex-a520", 1024);
+		CPU(4, "arm,cortex-a720", 1670); CPU(5, "arm,cortex-a720", 1670); CPU(6, "arm,cortex-a720", 1670); CPU(7, "arm,cortex-a720", 1670);
+		cpu-map { cluster0 {
+			core0 { cpu = <&cpu0>; }; core1 { cpu = <&cpu1>; }; core2 { cpu = <&cpu2>; }; core3 { cpu = <&cpu3>; };
+			core4 { cpu = <&cpu4>; }; core5 { cpu = <&cpu5>; }; core6 { cpu = <&cpu6>; }; core7 { cpu = <&cpu7>; }; }; };
+	};
+	psci { compatible = "arm,psci-1.0"; method = "smc"; };
+	reserved-memory {	/* hypervisor, TrustZone, modem, audio, firmware: hands off everything below the UEFI heap and around the screen */
+		#address-cells = <2>; #size-cells = <2>; ranges;
+		low@80000000 { reg = <0x0 0x80000000 0x0 0x28000000>; no-map; };
+		mid@d3a00000 { reg = <0x0 0xd3a00000 0x0 0x2c600000>; no-map; };
+	};
+	soc@0 {
+		compatible = "simple-bus"; #address-cells = <2>; #size-cells = <2>; ranges;
+		intc: interrupt-controller@17100000 {
+			compatible = "arm,gic-v3"; reg = <0x0 0x17100000 0x0 0x10000>, <0x0 0x17180000 0x0 0x200000>;
+			interrupts = <1 9 4 0>; #interrupt-cells = <4>; interrupt-controller;
+			#redistributor-regions = <1>; redistributor-stride = <0 0x40000>;
+			#address-cells = <2>; #size-cells = <2>; ranges;
+		};
+	};
+	timer { compatible = "arm,armv8-timer"; interrupts = <1 13 8 0>, <1 14 8 0>, <1 11 8 0>, <1 12 8 0>; };
+};
