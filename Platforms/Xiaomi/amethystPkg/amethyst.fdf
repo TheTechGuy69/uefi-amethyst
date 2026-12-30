@@ -112,7 +112,7 @@ READ_LOCK_STATUS   = TRUE
   #  SECTION UI = "DeviceTreeBlob"
   #}
 
-  INF amethystPkg/Applications/BadApple/BadApple.inf
+  INF amethystPkg/Applications/Doom/Doom.inf
   !include QcomPkg/Extra.fdf.inc
 
 [FV.FVMAIN_COMPACT]

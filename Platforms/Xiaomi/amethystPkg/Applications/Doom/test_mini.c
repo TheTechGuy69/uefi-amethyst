@@ -1,0 +1,11 @@
+#include "mini.h"
+#undef assert
+extern int real_puts(const char*); extern void *real_malloc(unsigned long); extern void real_free(void*); extern _Noreturn void real_exit(int); extern int real_snprintf(char*,size_t,const char*,...); extern int real_strcmp(const char*,const char*);
+const uint8_t *plat_wad=(const uint8_t*)"IWADxyz"; size_t plat_wad_size=7; void *plat_alloc(size_t n){ return real_malloc(n); } void plat_free(void*p){ real_free(p); } void plat_print(const char*s){(void)s;} _Noreturn void plat_exit(int c,const char*m){ real_puts(m); real_exit(c+1); }
+#define CHECK(x) do{ if(!(x)){ real_puts("FAIL " #x); real_exit(9);} }while(0)
+#define P(...) do{ char a[99],b[99]; int x=snprintf(a,sizeof a,__VA_ARGS__), y=real_snprintf(b,sizeof b,__VA_ARGS__); if(x!=y||real_strcmp(a,b)){ real_puts(#__VA_ARGS__); real_puts(a); real_puts(b); real_exit(8);} }while(0)
+int main(void){ P("%d %i %u",-5,7,9u); P("%.3d|%3d|%03d|%-4d|",5,5,5,5); P("%x %X %08x",255,255,0xbeef); P("%s %.8s %-5s| %5s","ab","abcdefghijk","x","y"); P("%c%%",'q'); P("%ld %lli",-9L,1234567890123LL); P("STCFN%.3d",33); P("%02d:%02d",3,59); P("%+d %+d",3,-3); P("%5.1f %f",2.31,-1.5); P("%*d",6,42); P("WIA%d%.2d%.2d",1,2,3); P("%03d",-7); P("%d",(int)0x80000000);
+ int v=0; CHECK(sscanf(" 0x1f"," 0x%x",&v)==1&&v==31); CHECK(sscanf("42"," %d",&v)==1&&v==42); CHECK(atoi("-12")==-12); CHECK(strcasecmp("PlayPal","PLAYPAL")==0); CHECK(strncasecmp("abc","abd",2)==0);
+ FILE*f=fopen("./freedoom1.wad","rb"); CHECK(f); char b[16]={0}; CHECK(fread(b,1,16,f)==7); CHECK(fseek(f,4,SEEK_SET)==0&&fread(b,1,1,f)==1&&b[0]=='x'); CHECK(fseek(f,9,SEEK_SET)==-1); fclose(f); CHECK(!fopen("freedoom1.wad","wb")); CHECK(!fopen("nope","rb"));
+ for(int r=0;r<50;r++){ f=fopen("s.dsg","wb"); CHECK(f); for(int i=0;i<1000;i++) CHECK(fwrite("0123456789",10,1,f)==1); CHECK(ftell(f)==10000); fclose(f); } CHECK(rename("s.dsg","t.dsg")==0); f=fopen("t.dsg","rb"); CHECK(fseek(f,0,SEEK_END)==0&&ftell(f)==10000); fclose(f); CHECK(remove("t.dsg")==0&&!fopen("t.dsg","rb"));
+ char *p=malloc(5); strcpy(p,"abcd"); p=realloc(p,50); CHECK(!strcmp(p,"abcd")); free(p); char m[]="abcdef"; memmove(m+1,m,5); CHECK(!strcmp(m,"aabcde")); real_puts("mini ok"); return 0; }

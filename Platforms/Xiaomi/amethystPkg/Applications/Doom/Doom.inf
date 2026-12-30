@@ -1,0 +1,13 @@
+## @file
+#  DOOM without an operating system. Doom.efi is built by build.sh from this folder (GPL-2.0-or-later).
+#  FILE_GUID is the one the amethyst boot manager starts (PcdBootManagerMenuFile).
+##
+[Defines]
+  INF_VERSION    = 0x0001001B
+  BASE_NAME      = Doom
+  FILE_GUID      = 8A4B3D12-4F5E-4C2A-9E1B-7F0D3C6A5E21
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 1.0
+
+[Binaries.AARCH64]
+  PE32|Doom.efi|*
